@@ -18,4 +18,12 @@
     color: var(--color-text);
     font-family: var(--font-sans);
   }
+
+  /* Fallback for broken/missing images: dark bg, hidden alt text + icon */
+  img {
+    background-color: var(--color-surface);
+    color: transparent;
+    font-size: 0;
+    overflow: hidden;
+  }
 }

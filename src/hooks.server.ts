@@ -1,6 +1,6 @@
 import PocketBase from 'pocketbase';
 import { PUBLIC_POCKETBASE_URL } from '$env/static/public';
-import type { Handle } from '@sveltejs/kit';
+import { redirect, type Handle } from '@sveltejs/kit';
 
 /**
  * SvelteKit server hook for PocketBase authentication
@@ -23,6 +23,27 @@ export const handle: Handle = async ({ event, resolve }) => {
 		// Clear auth on error (invalid/expired token)
 		event.locals.pb.authStore.clear();
 		event.locals.user = null;
+	}
+
+	// Route guards
+	const path = event.url.pathname;
+	const isAuthRoute = path.startsWith('/auth');
+	const isProfilesRoute = path.startsWith('/profiles');
+	const isLoggedIn = !!event.locals.user;
+
+	if (!isLoggedIn && !isAuthRoute) {
+		throw redirect(303, '/auth/login');
+	}
+
+	if (isLoggedIn && isAuthRoute) {
+		throw redirect(303, '/profiles');
+	}
+
+	if (isLoggedIn && !isProfilesRoute && !isAuthRoute) {
+		const activeProfile = event.cookies.get('kflix_profile');
+		if (!activeProfile) {
+			throw redirect(303, '/profiles');
+		}
 	}
 
 	const response = await resolve(event);

@@ -1,43 +1,86 @@
-<div class="relative min-h-screen flex items-center justify-center">
-  <!-- Hero Background Gradient -->
-  <div
-    class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#141414]"
-  ></div>
+<script lang="ts">
+	import type { Title, CategoryRowData } from '$lib/types';
+	import HeroBanner from '$lib/components/HeroBanner.svelte';
+	import HeroBannerSkeleton from '$lib/components/HeroBannerSkeleton.svelte';
+	import CategoryRow from '$lib/components/CategoryRow.svelte';
+	import CategoryRowSkeleton from '$lib/components/CategoryRowSkeleton.svelte';
+	import Top10Row from '$lib/components/Top10Row.svelte';
+	import ContinueWatchingCard from '$lib/components/ContinueWatchingCard.svelte';
 
-  <!-- Hero Content -->
-  <div class="relative z-10 text-center px-4 max-w-4xl">
-    <h1 class="text-6xl md:text-8xl font-bold text-[#e50914] mb-6 tracking-wider">
-      KFLIX
-    </h1>
-    <p class="text-2xl md:text-3xl text-[#e5e5e5] mb-8">
-      Watch anywhere. Cancel anytime.
-    </p>
+	let { data } = $props();
 
-    <!-- CTA Buttons -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a
-        href="/browse"
-        class="bg-[#e50914] text-white px-8 py-3 rounded hover:bg-[#f40612] transition-colors font-semibold text-lg flex items-center gap-2 w-full sm:w-auto justify-center"
-      >
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-        Play
-      </a>
-      <a
-        href="/browse"
-        class="bg-[#808080]/30 text-white px-8 py-3 rounded hover:bg-[#808080]/40 transition-colors font-semibold text-lg flex items-center gap-2 w-full sm:w-auto justify-center backdrop-blur-sm"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-        More Info
-      </a>
-    </div>
-  </div>
+	let featuredTitles: Title[] = $derived(data.featuredTitles ?? []);
+	let top10Titles: Title[] = $derived(data.top10Titles ?? []);
+	let categoryRows: CategoryRowData[] = $derived(
+		(data.categoryRows ?? []).filter((row: CategoryRowData) => row.titles.length > 0)
+	);
+	let continueWatching = $derived(
+		(data.continueWatching ?? []) as { title: Title; progress_percent: number }[]
+	);
+	let myList: Title[] = $derived(data.myList ?? []);
+
+	let hasData = $derived(
+		featuredTitles.length > 0 || top10Titles.length > 0 || categoryRows.length > 0
+	);
+</script>
+
+<div class="min-h-screen">
+	{#if hasData}
+		<!-- Hero Banner -->
+		{#if featuredTitles.length > 0}
+			<HeroBanner titles={featuredTitles} />
+		{:else}
+			<HeroBannerSkeleton />
+		{/if}
+
+		<!-- Content rows (overlap the hero bottom slightly) -->
+		<div class="relative z-10 -mt-24 pb-16">
+			<!-- Continue Watching Row -->
+			{#if continueWatching.length > 0}
+				<div class="group relative py-8">
+					<h2 class="text-[var(--color-text)] text-xl md:text-2xl font-semibold mb-4 px-4 md:px-8">
+						Continue Watching
+					</h2>
+					<div class="flex gap-2 overflow-x-scroll scrollbar-hide px-4 md:px-8">
+						{#each continueWatching as item (item.title.id)}
+							<ContinueWatchingCard title={item.title} progressPercent={item.progress_percent} />
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			<!-- Top 10 Row -->
+			{#if top10Titles.length > 0}
+				<Top10Row titles={top10Titles} />
+			{/if}
+
+			<!-- My List Row -->
+			{#if myList.length > 0}
+				<CategoryRow title="My List" titles={myList} />
+			{/if}
+
+			<!-- Category rows by genre -->
+			{#each categoryRows as row (row.genre.id)}
+				<CategoryRow title={row.genre.name} titles={row.titles} />
+			{/each}
+		</div>
+	{:else}
+		<!-- Loading state: no data from PocketBase -->
+		<HeroBannerSkeleton />
+		<div class="relative z-10 -mt-24 pb-16">
+			{#each Array(5) as _}
+				<CategoryRowSkeleton />
+			{/each}
+		</div>
+	{/if}
 </div>
+
+<style>
+	.scrollbar-hide::-webkit-scrollbar {
+		display: none;
+	}
+	.scrollbar-hide {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+</style>
