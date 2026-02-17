@@ -5,7 +5,7 @@
 	let toasts = $derived(getToasts());
 </script>
 
-<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none">
+<div class="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col items-center sm:items-end gap-3 pointer-events-none">
 	{#each toasts as toast (toast.id)}
 		<Toast
 			message={toast.message}

@@ -97,7 +97,7 @@
           Play Next Episode
         </button>
         <button
-          class="text-text-muted text-xs hover:text-white transition-colors"
+          class="text-text-muted text-sm sm:text-xs hover:text-white transition-colors py-2 sm:py-1 w-full text-center"
           onclick={onCancel}
         >
           Cancel

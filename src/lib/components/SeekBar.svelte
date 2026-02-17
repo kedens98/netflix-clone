@@ -31,6 +31,13 @@
     return (x / rect.width) * 100;
   }
 
+  function getTouchPercent(e: TouchEvent): number {
+    if (!barEl) return 0;
+    const rect = barEl.getBoundingClientRect();
+    const x = Math.max(0, Math.min(e.touches[0].clientX - rect.left, rect.width));
+    return (x / rect.width) * 100;
+  }
+
   function handleMouseMove(e: MouseEvent) {
     hoverPercent = getPercent(e);
     if (isDragging) {
@@ -60,10 +67,30 @@
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
   }
+
+  function handleTouchStart(e: TouchEvent) {
+    isDragging = true;
+    isHovering = true;
+    const pct = getTouchPercent(e);
+    hoverPercent = pct;
+    onSeek(pct);
+  }
+
+  function handleTouchMove(e: TouchEvent) {
+    e.preventDefault();
+    const pct = getTouchPercent(e);
+    hoverPercent = pct;
+    onSeek(pct);
+  }
+
+  function handleTouchEnd() {
+    isDragging = false;
+    isHovering = false;
+  }
 </script>
 
 <div
-  class="w-full px-2 sm:px-4 py-1.5 sm:py-2 cursor-pointer group"
+  class="w-full px-2 sm:px-4 py-4 sm:py-2 cursor-pointer group"
   role="slider"
   tabindex="0"
   aria-valuenow={progress}
@@ -73,6 +100,9 @@
   onmouseleave={() => { if (!isDragging) isHovering = false; }}
   onmousemove={handleMouseMove}
   onmousedown={handleMouseDown}
+  ontouchstart={handleTouchStart}
+  ontouchmove={handleTouchMove}
+  ontouchend={handleTouchEnd}
   bind:this={barEl}
 >
   <div class="relative">
@@ -87,7 +117,7 @@
     {/if}
 
     <!-- Track -->
-    <div class="relative h-1 group-hover:h-1.5 transition-all rounded-full bg-white/30">
+    <div class="relative h-1.5 sm:h-1 sm:group-hover:h-1.5 transition-all rounded-full bg-white/30">
       <!-- Fill -->
       <div
         class="absolute inset-y-0 left-0 bg-primary rounded-full"

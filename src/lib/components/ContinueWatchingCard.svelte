@@ -32,6 +32,7 @@
 				src={title.backdrop_url}
 				alt={title.name}
 				class="w-full h-full object-cover"
+				loading="lazy"
 				onerror={handleImageError}
 			/>
 		{/if}
@@ -44,9 +45,18 @@
 			<p class="text-white text-sm font-medium truncate">{title.name}</p>
 		</div>
 
-		<!-- Play icon overlay on hover -->
+		<!-- Persistent small play icon on mobile -->
+		<div class="absolute inset-0 flex items-center justify-center md:hidden pointer-events-none">
+			<div class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center">
+				<svg class="w-4 h-4 text-black ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+					<path d="M8 5v14l11-7z" />
+				</svg>
+			</div>
+		</div>
+
+		<!-- Play icon overlay on hover (desktop) -->
 		{#if isHovered}
-			<div class="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity">
+			<div class="absolute inset-0 hidden md:flex items-center justify-center bg-black/30 transition-opacity">
 				<div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
 					<svg class="w-6 h-6 text-black ml-0.5" fill="currentColor" viewBox="0 0 24 24">
 						<path d="M8 5v14l11-7z" />

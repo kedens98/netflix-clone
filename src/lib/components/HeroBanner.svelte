@@ -51,9 +51,11 @@
 </script>
 
 <div
-	class="relative w-full h-[56.25vw] max-h-[90vh] overflow-hidden"
+	class="relative w-full h-[56.25vw] max-h-[90vh] min-h-[280px] overflow-hidden"
 	onmouseenter={handleMouseEnter}
 	onmouseleave={handleMouseLeave}
+	ontouchstart={handleMouseEnter}
+	ontouchend={() => setTimeout(handleMouseLeave, 5000)}
 	role="region"
 	aria-label="Featured titles carousel"
 >

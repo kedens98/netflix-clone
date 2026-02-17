@@ -22,7 +22,7 @@
 	{#if showNavbar}
 		<Navbar {user} {activeProfile} />
 	{/if}
-	<main>
+	<main class={showNavbar ? 'pt-16' : ''}>
 		{@render children()}
 	</main>
 	{#if user}

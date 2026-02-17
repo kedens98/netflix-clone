@@ -42,7 +42,7 @@
 <div class="h-12 sm:h-14 px-2 sm:px-4 flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur">
   <!-- Play/Pause -->
   <button
-    class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
+    class="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
     onclick={onPlayPause}
   >
     {#if isPlaying}
@@ -58,7 +58,7 @@
 
   <!-- Skip Back 10s -->
   <button
-    class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
+    class="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
     onclick={onSkipBack}
   >
     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@
 
   <!-- Skip Forward 10s -->
   <button
-    class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
+    class="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
     onclick={onSkipForward}
   >
     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@
   <!-- Volume -->
   <div class="flex items-center gap-2">
     <button
-      class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
+      class="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
       onclick={onMuteToggle}
     >
       {#if isMuted || volume === 0}
@@ -114,7 +114,7 @@
       step="0.01"
       value={isMuted ? 0 : volume}
       oninput={(e) => onVolumeChange(parseFloat(e.currentTarget.value))}
-      class="hidden sm:block w-16 sm:w-24 h-1 appearance-none bg-white/30 rounded-full cursor-pointer accent-primary
+      class="w-20 sm:w-24 h-2 sm:h-1 appearance-none bg-white/30 rounded-full cursor-pointer accent-primary
         [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:cursor-pointer
         [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:cursor-pointer"
     />
@@ -122,7 +122,7 @@
 
   <!-- Fullscreen Toggle -->
   <button
-    class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
+    class="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors"
     onclick={onFullscreenToggle}
   >
     {#if isFullscreen}

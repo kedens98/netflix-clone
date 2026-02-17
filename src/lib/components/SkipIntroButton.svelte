@@ -11,7 +11,7 @@
 {#if visible}
   <div class="animate-fade-in">
     <button
-      class="border-2 border-white bg-transparent text-white text-sm sm:text-lg font-semibold px-4 sm:px-6 py-1.5 sm:py-2 hover:bg-white hover:text-black transition-all duration-200"
+      class="border-2 border-white bg-transparent text-white text-base sm:text-lg font-semibold px-4 sm:px-6 py-2.5 sm:py-2 hover:bg-white hover:text-black transition-all duration-200"
       onclick={onSkip}
     >
       Skip Intro

@@ -11,7 +11,7 @@
 </svelte:head>
 
 <div class="min-h-screen flex items-center justify-center bg-bg px-4">
-	<div class="w-full max-w-md bg-black/75 rounded p-16">
+	<div class="w-full max-w-md bg-black/75 rounded p-8 sm:p-12 md:p-16">
 		<a href="/" class="block text-center mb-8">
 			<span class="text-primary text-4xl font-bold tracking-wider">KFLIX</span>
 		</a>

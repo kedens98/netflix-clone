@@ -99,14 +99,27 @@
 					src={title.poster_url}
 					alt={title.name}
 					class="w-full h-full object-cover"
+					loading="lazy"
 					onerror={handleImageError}
 				/>
 			{/if}
 
-			<!-- Expanded overlay metadata -->
+			<!-- Mobile persistent metadata overlay -->
+			<div class="absolute inset-x-0 bottom-0 md:hidden bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 pt-6">
+				<div class="flex items-center gap-1.5 text-[9px] text-[var(--color-text)]">
+					<span class="px-1 py-0.5 border border-[var(--color-text-muted)] text-[var(--color-text-muted)] font-medium">
+						{title.maturity_rating}
+					</span>
+					<span class="text-[var(--color-text-muted)]">
+						{formatDuration(title.duration)}
+					</span>
+				</div>
+			</div>
+
+			<!-- Expanded overlay metadata (desktop hover) -->
 			{#if isExpanded}
 				<div
-					class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent flex flex-col justify-end p-3 gap-2"
+					class="absolute inset-0 hidden md:flex bg-gradient-to-t from-black via-black/60 to-transparent flex-col justify-end p-3 gap-2"
 				>
 					<!-- Action buttons -->
 					<div class="flex items-center gap-2">

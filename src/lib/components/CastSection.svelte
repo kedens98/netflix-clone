@@ -12,7 +12,7 @@
 
 <section>
 	<h3 class="text-text text-lg font-semibold mb-4">Cast</h3>
-	<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
+	<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
 		{#each cast as member (member.id)}
 			<div class="text-center">
 				<div class="relative aspect-square rounded overflow-hidden bg-surface mb-2">

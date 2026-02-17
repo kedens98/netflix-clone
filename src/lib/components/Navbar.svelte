@@ -61,7 +61,7 @@
       <div class="flex items-center gap-4">
         {#if user}
           <!-- Search Icon -->
-          <a href="/search" class="text-text hover:text-text-muted transition-colors hidden md:block">
+          <a href="/search" class="text-text hover:text-text-muted transition-colors hidden md:block p-2 -m-2">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -80,7 +80,7 @@
           {/if}
 
           <!-- Profile Avatar -->
-          <a href="/profiles" class="hidden md:block">
+          <a href="/profiles" class="hidden md:block p-1 -m-1">
             {#if activeProfile?.avatar}
               <img
                 src={activeProfile.avatar}
@@ -105,7 +105,7 @@
 
         <!-- Mobile Hamburger Menu -->
         <button
-          class="md:hidden text-text hover:text-text-muted transition-colors"
+          class="md:hidden text-text hover:text-text-muted transition-colors p-2 -m-2"
           onclick={toggleMobileMenu}
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -131,38 +131,38 @@
 
     <!-- Mobile Menu -->
     {#if mobileMenuOpen}
-      <div class="md:hidden mt-4 pb-4 flex flex-col gap-4">
+      <div class="md:hidden mt-4 pb-4 flex flex-col gap-1">
         {#if user}
-          <a href="/" class="text-text hover:text-text-muted transition-colors">
+          <a href="/" class="py-2 text-text hover:text-text-muted transition-colors">
             Home
           </a>
-          <a href="/browse/genre/tv" class="text-text hover:text-text-muted transition-colors">
+          <a href="/browse/genre/tv" class="py-2 text-text hover:text-text-muted transition-colors">
             TV Shows
           </a>
-          <a href="/browse/genre/movies" class="text-text hover:text-text-muted transition-colors">
+          <a href="/browse/genre/movies" class="py-2 text-text hover:text-text-muted transition-colors">
             Movies
           </a>
-          <a href="/browse/genre/new" class="text-text hover:text-text-muted transition-colors">
+          <a href="/browse/genre/new" class="py-2 text-text hover:text-text-muted transition-colors">
             New & Popular
           </a>
-          <a href="/browse/genre/my-list" class="text-text hover:text-text-muted transition-colors">
+          <a href="/browse/genre/my-list" class="py-2 text-text hover:text-text-muted transition-colors">
             My List
           </a>
           <div class="h-px bg-text-muted/30 my-2"></div>
-          <a href="/search" class="text-text hover:text-text-muted transition-colors">
+          <a href="/search" class="py-2 text-text hover:text-text-muted transition-colors">
             Search
           </a>
           {#if activeProfile}
             <NotificationBell profileId={activeProfile.id} />
           {/if}
-          <a href="/profiles" class="text-text hover:text-text-muted transition-colors">
+          <a href="/profiles" class="py-2 text-text hover:text-text-muted transition-colors">
             Profile
           </a>
         {:else}
-          <a href="/auth/login" class="text-text hover:text-text-muted transition-colors">
+          <a href="/auth/login" class="py-2 text-text hover:text-text-muted transition-colors">
             Sign In
           </a>
-          <a href="/auth/signup" class="text-text hover:text-text-muted transition-colors">
+          <a href="/auth/signup" class="py-2 text-text hover:text-text-muted transition-colors">
             Sign Up
           </a>
         {/if}

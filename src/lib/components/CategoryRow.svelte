@@ -106,15 +106,18 @@
 		<!-- Cards container -->
 		<div
 			bind:this={scrollContainer}
-			class="flex gap-2 overflow-x-scroll scrollbar-hide px-4 md:px-8 cursor-grab active:cursor-grabbing"
+			class="flex gap-2 overflow-x-scroll scrollbar-hide px-4 md:px-8 cursor-grab active:cursor-grabbing snap-x snap-mandatory"
 			onmousedown={handleMouseDown}
 		>
 			{#each titles as titleItem, i (titleItem.id)}
-				<div class="flex-none w-36 md:w-44 lg:w-52">
+				<div class="flex-none w-36 md:w-44 lg:w-52 snap-start">
 					<TitleCard title={titleItem} index={i} totalCards={titles.length} />
 				</div>
 			{/each}
 		</div>
+
+		<!-- Right edge fade gradient -->
+		<div class="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[var(--color-bg)] to-transparent pointer-events-none z-10"></div>
 
 		<!-- Right arrow -->
 		{#if canScrollRight && isHovered}

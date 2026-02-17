@@ -203,7 +203,7 @@
 			{/if}
 
 			<!-- Action buttons -->
-			<div class="flex items-center gap-4 mt-8">
+			<div class="flex flex-wrap items-center gap-4 mt-8">
 				{#if creatingNew}
 					<form method="POST" action="?/create" use:enhance={() => {
 						return async ({ update }) => {
@@ -219,7 +219,7 @@
 						<input type="hidden" name="maturity_level" value={editMaturityLevel} />
 						<button
 							type="submit"
-							class="px-8 py-2 bg-text text-bg font-medium text-sm hover:bg-text/90 transition-colors"
+							class="px-5 sm:px-8 py-2 bg-text text-bg font-medium text-sm hover:bg-text/90 transition-colors"
 						>
 							Save
 						</button>
@@ -240,7 +240,7 @@
 						<input type="hidden" name="maturity_level" value={editMaturityLevel} />
 						<button
 							type="submit"
-							class="px-8 py-2 bg-text text-bg font-medium text-sm hover:bg-text/90 transition-colors"
+							class="px-5 sm:px-8 py-2 bg-text text-bg font-medium text-sm hover:bg-text/90 transition-colors"
 						>
 							Save
 						</button>
@@ -249,7 +249,7 @@
 
 				<button
 					type="button"
-					class="px-8 py-2 border border-text-muted text-text-muted text-sm hover:text-text hover:border-text transition-colors"
+					class="px-5 sm:px-8 py-2 border border-text-muted text-text-muted text-sm hover:text-text hover:border-text transition-colors"
 					onclick={closeEditor}
 				>
 					Cancel
@@ -266,7 +266,7 @@
 							<input type="hidden" name="profileId" value={editingId} />
 							<button
 								type="submit"
-								class="px-8 py-2 bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors"
+								class="px-5 sm:px-8 py-2 bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors"
 							>
 								Confirm Delete
 							</button>
@@ -274,7 +274,7 @@
 					{:else}
 						<button
 							type="button"
-							class="px-8 py-2 border border-primary text-primary text-sm hover:bg-primary hover:text-white transition-colors"
+							class="px-5 sm:px-8 py-2 border border-primary text-primary text-sm hover:bg-primary hover:text-white transition-colors"
 							onclick={() => (confirmDelete = true)}
 						>
 							Delete

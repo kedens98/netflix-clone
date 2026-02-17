@@ -4,7 +4,7 @@
 	let { selected = '', onselect }: { selected?: string; onselect: (url: string) => void } = $props();
 </script>
 
-<div class="grid grid-cols-4 gap-3 sm:grid-cols-6">
+<div class="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
 	{#each AVATAR_OPTIONS as url}
 		<button
 			type="button"

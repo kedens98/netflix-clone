@@ -44,7 +44,7 @@
 </script>
 
 <div
-	class="absolute top-full right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[400px] bg-surface border border-white/10 shadow-2xl rounded-lg overflow-hidden"
+	class="fixed top-14 left-2 right-2 w-auto sm:fixed sm:top-auto sm:left-auto sm:right-auto sm:w-80 sm:absolute sm:top-full sm:right-0 mt-2 max-w-[calc(100vw-2rem)] max-h-[400px] bg-surface border border-white/10 shadow-2xl rounded-lg overflow-hidden"
 >
 	<!-- Header -->
 	<div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
@@ -109,7 +109,7 @@
 
 					<!-- Delete button (visible on hover) -->
 					<button
-						class="shrink-0 opacity-0 group-hover:opacity-100 text-text-muted hover:text-text transition-all mt-0.5"
+						class="shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 text-text-muted hover:text-text transition-all mt-0.5"
 						onclick={(e) => handleDelete(e, n.id)}
 						aria-label="Delete notification"
 					>

@@ -59,9 +59,9 @@
 	</div>
 {:else}
 	<!-- Parallax hero backdrop -->
-	<div class="relative w-full h-[70vh] min-h-[400px] overflow-hidden">
+	<div class="relative w-full h-[50vh] sm:h-[60vh] lg:h-[70vh] min-h-[250px] sm:min-h-[350px] lg:min-h-[400px] overflow-hidden">
 		<div
-			class="absolute inset-0"
+			class="absolute inset-0 will-change-transform"
 			style="transform: translateY({scrollY * 0.3}px);"
 		>
 			<img
@@ -118,10 +118,10 @@
 
 	<!-- Tab navigation -->
 	<div class="sticky top-0 z-30 bg-bg/95 backdrop-blur-sm border-b border-white/10">
-		<nav class="flex gap-1 px-6 md:px-12 lg:px-16">
+		<nav class="flex gap-1 px-6 md:px-12 lg:px-16 overflow-x-auto scrollbar-hide">
 			{#each tabs as tab}
 				<button
-					class="px-4 py-3 text-sm font-medium transition-colors relative {activeTab === tab.id
+					class="px-4 py-3 text-sm font-medium transition-colors relative whitespace-nowrap {activeTab === tab.id
 						? 'text-text'
 						: 'text-text-muted hover:text-text'}"
 					onclick={() => (activeTab = tab.id)}

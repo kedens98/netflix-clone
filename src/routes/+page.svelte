@@ -41,9 +41,11 @@
 					<h2 class="text-[var(--color-text)] text-xl md:text-2xl font-semibold mb-4 px-4 md:px-8">
 						Continue Watching
 					</h2>
-					<div class="flex gap-2 overflow-x-scroll scrollbar-hide px-4 md:px-8">
+					<div class="flex gap-2 overflow-x-scroll scrollbar-hide px-4 md:px-8 snap-x snap-mandatory">
 						{#each continueWatching as item (item.title.id)}
-							<ContinueWatchingCard title={item.title} progressPercent={item.progress_percent} />
+							<div class="snap-start">
+								<ContinueWatchingCard title={item.title} progressPercent={item.progress_percent} />
+							</div>
 						{/each}
 					</div>
 				</div>

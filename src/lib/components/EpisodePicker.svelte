@@ -44,15 +44,22 @@
 			{#each selectedSeason.episodes as episode (episode.id)}
 				<a
 					href="/watch/{titleId}?episode={episode.id}"
-					class="flex gap-4 p-4 rounded hover:bg-surface-hover transition-colors group"
+					class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-3 sm:p-4 rounded hover:bg-surface-hover transition-colors group"
 				>
-					<!-- Episode number -->
-					<div class="flex-none w-6 sm:w-8 flex items-center justify-center">
+					<!-- Episode number + title (mobile inline header) -->
+					<div class="flex items-center gap-2 sm:hidden">
+						<span class="text-text-muted text-lg font-medium">{episode.episode_number}.</span>
+						<h4 class="text-text font-medium truncate">{episode.name}</h4>
+						<span class="text-text-muted text-sm flex-none ml-auto">{formatDuration(episode.duration)}</span>
+					</div>
+
+					<!-- Episode number (desktop only) -->
+					<div class="hidden sm:flex flex-none w-8 items-center justify-center">
 						<span class="text-text-muted text-xl font-medium">{episode.episode_number}</span>
 					</div>
 
 					<!-- Thumbnail -->
-					<div class="flex-none w-24 sm:w-32 md:w-40 aspect-video rounded overflow-hidden bg-surface relative">
+					<div class="flex-none w-full sm:w-32 md:w-40 aspect-video rounded overflow-hidden bg-surface relative">
 						{#if imageErrors.has(episode.id)}
 							<div class="w-full h-full flex items-center justify-center">
 								<svg class="w-8 h-8 text-text-muted" fill="currentColor" viewBox="0 0 24 24">
@@ -68,16 +75,16 @@
 							/>
 						{/if}
 						<!-- Play icon overlay on hover -->
-						<div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity">
+						<div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-50 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
 							<svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
 								<path d="M8 5v14l11-7z" />
 							</svg>
 						</div>
 					</div>
 
-					<!-- Info -->
+					<!-- Info (hidden on mobile since title/duration shown above) -->
 					<div class="flex-1 min-w-0">
-						<div class="flex items-center justify-between mb-1">
+						<div class="hidden sm:flex items-center justify-between mb-1">
 							<h4 class="text-text font-medium truncate">{episode.name}</h4>
 							<span class="text-text-muted text-sm flex-none ml-2">{formatDuration(episode.duration)}</span>
 						</div>

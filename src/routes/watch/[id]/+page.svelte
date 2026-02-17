@@ -233,6 +233,14 @@
 		}
 	}
 
+	function handleVideoAreaTap() {
+		if (!showControls) {
+			showControls = true;
+		} else {
+			togglePlay();
+		}
+	}
+
 	function handleImageError() {
 		imageError = true;
 	}
@@ -284,7 +292,7 @@
 		<!-- Video area (mock: backdrop image) -->
 		<div
 			class="flex-1 relative"
-			onclick={togglePlay}
+			onclick={handleVideoAreaTap}
 			onkeydown={(e) => { if (e.key === ' ' || e.key === 'Enter') togglePlay(); }}
 			role="button"
 			tabindex="0"
@@ -316,7 +324,7 @@
 
 		<!-- Overlay: SkipIntro + NextEpisode positioned bottom-right above controls -->
 		<div
-			class="absolute bottom-20 sm:bottom-24 right-2 sm:right-4 z-40 flex flex-col items-end gap-3 sm:gap-4 transition-opacity duration-300"
+			class="absolute bottom-24 right-4 z-40 flex flex-col items-end gap-3 sm:gap-4 transition-opacity duration-300"
 			class:opacity-0={!showControls && !showSkipIntro && !showNextEpisode}
 			class:pointer-events-none={!showControls && !showSkipIntro && !showNextEpisode}
 		>
